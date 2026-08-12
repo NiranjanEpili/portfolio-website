@@ -1,3 +1,5 @@
+"use client";
+
 // My Core - Firestore Data Access Layer
 // All reads/writes are user-scoped under users/{uid}/...
 // Uses server timestamps, pagination, and indexed queries.

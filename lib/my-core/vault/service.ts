@@ -1,3 +1,5 @@
+"use client";
+
 // My Core - Vault Service
 // Handles vault key lifecycle and encrypted item CRUD.
 

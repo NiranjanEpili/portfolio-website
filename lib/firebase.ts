@@ -1,3 +1,5 @@
+"use client";
+
 import { initializeApp, getApps } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
@@ -13,19 +15,33 @@ const firebaseConfig = {
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
 };
 
-let app: ReturnType<typeof initializeApp>;
-let auth: ReturnType<typeof getAuth>;
-let db: ReturnType<typeof getFirestore>;
-let storage: ReturnType<typeof getStorage>;
+// Firebase must only be initialized in the browser. During server-side
+// prerendering/SSR, the env vars are unavailable and Firebase Auth requires
+// browser APIs, so module-level initialization would crash the build with
+// "auth/invalid-api-key" (e.g. during /_not-found prerendering on Vercel).
+const isClient = typeof window !== "undefined";
 
-if (!getApps().length) {
-  app = initializeApp(firebaseConfig);
-} else {
-  app = getApps()[0];
+let _app: ReturnType<typeof initializeApp> | undefined;
+let _auth: ReturnType<typeof getAuth> | undefined;
+let _db: ReturnType<typeof getFirestore> | undefined;
+let _storage: ReturnType<typeof getStorage> | undefined;
+
+if (isClient) {
+  if (!getApps().length) {
+    _app = initializeApp(firebaseConfig);
+  } else {
+    _app = getApps()[0];
+  }
+
+  _auth = getAuth(_app);
+  _db = getFirestore(_app);
+  _storage = getStorage(_app);
 }
 
-auth = getAuth(app);
-db = getFirestore(app);
-storage = getStorage(app);
-
-export { app, auth, db, storage };
+// These are only consumed by client components (after hydration), where they
+// are guaranteed to be initialized. The assertions are safe because the
+// initialization above always runs in the browser.
+export const app = _app!;
+export const auth = _auth!;
+export const db = _db!;
+export const storage = _storage!;
