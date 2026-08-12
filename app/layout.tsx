@@ -1,6 +1,7 @@
 import { Space_Mono } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "./contexts/LanguageContext";
+import { AuthProvider } from "@/contexts/AuthContext";
 import CursorEffect from "@/components/CursorEffect";
 import type { Metadata, Viewport } from "next";
 
@@ -125,10 +126,12 @@ export default function RootLayout({
         <link rel="canonical" href="https://www.niranjanepili.me" />
       </head>
       <body>
-        <LanguageProvider>
-          <CursorEffect />
-          {children}
-        </LanguageProvider>
+        <AuthProvider>
+          <LanguageProvider>
+            <CursorEffect />
+            {children}
+          </LanguageProvider>
+        </AuthProvider>
       </body>
     </html>
   );
