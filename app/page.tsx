@@ -2,15 +2,31 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./styles.module.css"
 import BackgroundAnimation from "@/components/BackgroundAnimation";
 import AnimatedSection from "@/components/AnimatedSection";
 import FloatingElement from "@/components/FloatingElement";
-import { motion } from "framer-motion";
+import { animate, motion, useInView } from "framer-motion";
 import MobileNavDrawer from "@/components/MobileNavDrawer";
 import { PersonJsonLd, WebsiteJsonLd, ProjectsJsonLd, FAQsJsonLd } from './components/JsonLd';
 import { PersonStructuredData, WebsiteStructuredData } from '@/components/StructuredData';
+
+const MARQUEE_ITEMS = "WebScan \u2726 Jewellery CRM \u2726 BhargavArts \u2726 ROKO Foods \u2726 Kill No Calorie \u2726 Megha Harvest Foods \u2726 NexScope Studio \u2726 Diksha Collection \u2726 ";
+
+function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
+  const [val, setVal] = useState(0);
+  useEffect(() => {
+    if (!inView) return;
+    const controls = animate(0, to, { duration: 1.8, ease: "easeOut", onUpdate: (v) => setVal(Math.round(v)) });
+    return () => controls.stop();
+  }, [inView, to]);
+  return (
+    <span ref={ref}>{val.toLocaleString("en-IN")}{suffix}</span>
+  );
+}
 
 export default function Home() {
   const [showAllProjects, setShowAllProjects] = useState(false);
@@ -174,6 +190,10 @@ export default function Home() {
                   <p className="mb-4 text-sm sm:text-base leading-normal">
                     BTech CSE (AI/ML) student and Founder & CEO of NexScope Studio — a service-based agency building websites, AI agents and automation, and performance marketing for startups and brands.
                   </p>
+                  <div className="flex items-center gap-2 mt-3">
+                    <motion.span animate={{ scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }} transition={{ repeat: Infinity, duration: 1.6 }} className="w-2.5 h-2.5 rounded-full bg-green-600 inline-block" />
+                    <span className="text-xs sm:text-sm font-bold">Available for new projects — NexScope Studio</span>
+                  </div>
                 </motion.div>
                 
                 <motion.div 
@@ -186,6 +206,14 @@ export default function Home() {
                 </motion.div>
               </AnimatedSection>
             </section>
+
+            {/* Latest work marquee */}
+            <div className="bg-black text-[#ff5722] overflow-hidden py-3 whitespace-nowrap">
+              <motion.div className="inline-flex font-bold text-sm sm:text-base" animate={{ x: ["0%", "-50%"] }} transition={{ repeat: Infinity, duration: 28, ease: "linear" }}>
+                <span className="pr-2">{MARQUEE_ITEMS}</span>
+                <span className="pr-2">{MARQUEE_ITEMS}</span>
+              </motion.div>
+            </div>
             
             {/* About Me section */}
             <section id="about" aria-label="About Niranjan Epili">
@@ -236,29 +264,24 @@ export default function Home() {
                 </p>
               </div>
               {/* Stats */}
-              <div className="p-8 lg:p-12 flex flex-col justify-between">
-                <div className="flex items-center mb-8">
-                  <div className="text-[#ff5722] text-6xl font-bold opacity-20">0234</div>
-                  <div className="ml-4">
-                    <h3 className="text-xl">
-                      <a 
-                        href="#projects-section" 
-                        className="cursor-pointer hover:text-[#ff5722] transition-colors"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          document.getElementById('projects-section')?.scrollIntoView({
-                            behavior: 'smooth'
-                          });
-                        }}
-                      >
-                        Projects_
-                      </a>
-                    </h3>
-                    <div className="w-full h-1 bg-[#ff5722] mt-2"></div>
+              <div className="p-8 lg:p-12">
+                <div className="grid grid-cols-2 gap-8">
+                  <div>
+                    <div className="text-[#ff5722] text-5xl sm:text-6xl font-bold"><Counter to={10} suffix="+" /></div>
+                    <p className="text-sm mt-2 font-bold">Team members across India</p>
                   </div>
-                </div>
-                <div className="flex items-center">
-                  <div className="text-[#ff5722] text-6xl font-bold opacity-20">0075</div>
+                  <div>
+                    <div className="text-[#ff5722] text-5xl sm:text-6xl font-bold"><Counter to={5} suffix="+" /></div>
+                    <p className="text-sm mt-2 font-bold">Growth partnerships</p>
+                  </div>
+                  <div>
+                    <div className="text-[#ff5722] text-5xl sm:text-6xl font-bold"><Counter to={4600} suffix="+" /></div>
+                    <p className="text-sm mt-2 font-bold">Products live on Diksha Collection</p>
+                  </div>
+                  <div>
+                    <div className="text-[#ff5722] text-5xl sm:text-6xl font-bold"><Counter to={30} suffix="+" /></div>
+                    <p className="text-sm mt-2 font-bold">Projects & repos shipped</p>
+                  </div>
                 </div>
               </div>
             </AnimatedSection>
@@ -441,11 +464,12 @@ export default function Home() {
             <AnimatedSection delay={0.3} id="projects-section" className="py-8 sm:py-16">
               <div className="px-4 sm:px-8 lg:px-12 max-w-6xl mx-auto">
                 <div className="inline-block bg-black text-white px-2 py-1 mb-4 sm:mb-6 text-sm">PORTFOLIO HIGHLIGHTS_</div>
-                <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-6 sm:mb-10">Featured Projects_</h2>
+                <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-2 sm:mb-3">Featured Projects_</h2>
+                <p className="text-sm mb-6 sm:mb-10">Latest work from NexScope Studio — live stores, ERPs & brand sites.</p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
                   {/* Project cards */}
                   {/* First project */}
-                  <div className="bg-white p-4 sm:p-6 shadow-md">
+                  <div className="bg-white p-4 sm:p-6 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
                     <div className="h-36 sm:h-48 bg-gray-200 mb-4 relative overflow-hidden">
                       <Image 
                         src="https://i.ibb.co/TMxJrbhc/Screenshot-2025-05-06-151512.png"
@@ -469,7 +493,7 @@ export default function Home() {
                   </div>
                   
                   {/* Second project */}
-                  <div className="bg-white p-4 sm:p-6 shadow-md">
+                  <div className="bg-white p-4 sm:p-6 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
                     <div className="h-36 sm:h-48 bg-gray-200 mb-4 relative overflow-hidden">
                       <Image 
                         src="https://i.ibb.co/spmLmbN1/Screenshot-2025-05-06-153344.png"
@@ -491,10 +515,48 @@ export default function Home() {
                     </div>
                   </div>
                   
+                  {/* WebScan / JewliX */}
+                  <div className="bg-white p-4 sm:p-6 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+                    <div className="h-36 sm:h-48 mb-4 relative overflow-hidden bg-gradient-to-br from-[#ff5722] to-black flex items-center justify-center">
+                      <span className="text-white text-6xl font-bold">W</span>
+                      <span className="absolute top-3 right-3 bg-white text-black text-[10px] font-bold px-2 py-1">2026 • NEW</span>
+                    </div>
+                    <h3 className="text-lg font-bold mb-2">WebScan / JewliX — Jewellery Inventory ERP</h3>
+                    <p className="text-sm mb-4">The central ERP for jewellery businesses — stock, parties, vouchers, GST reports and accounting in one system. Built for Diksha Collection&apos;s wholesale operations.</p>
+                    <div className="flex flex-wrap gap-2 text-xs">
+                      <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">Next.js</span>
+                      <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">TypeScript</span>
+                      <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">Firebase</span>
+                      <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">ERP</span>
+                    </div>
+                    <div className="mt-4">
+                      <a href="https://dikshainventory.in" target="_blank" rel="noopener noreferrer" className="text-[#ff5722] text-sm underline">Visit Website →</a>
+                    </div>
+                  </div>
+
+                  {/* BhargavArts */}
+                  <div className="bg-white p-4 sm:p-6 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+                    <div className="h-36 sm:h-48 mb-4 relative overflow-hidden bg-gradient-to-br from-[#B8872A] to-black flex items-center justify-center">
+                      <span className="text-white text-6xl font-bold">B</span>
+                      <span className="absolute top-3 right-3 bg-white text-black text-[10px] font-bold px-2 py-1">2026 • NEW</span>
+                    </div>
+                    <h3 className="text-lg font-bold mb-2">BhargavArts — Shopify Jewellery Store</h3>
+                    <p className="text-sm mb-4">Shopify store for my client BhargavArts — temple jhumkas & traditional jewellery, with COD + prepaid checkout and BOGO offers.</p>
+                    <div className="flex flex-wrap gap-2 text-xs">
+                      <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">Shopify</span>
+                      <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">Liquid</span>
+                      <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">COD</span>
+                      <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">E-Commerce</span>
+                    </div>
+                    <div className="mt-4">
+                      <a href="https://bhargavarts.com" target="_blank" rel="noopener noreferrer" className="text-[#ff5722] text-sm underline">Visit Website →</a>
+                    </div>
+                  </div>
+
                   {/* Conditional projects that appear when Show More is clicked */}
                   {showAllProjects && (
                     <>
-                      <div className="bg-white p-4 sm:p-6 shadow-md">
+                      <div className="bg-white p-4 sm:p-6 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
                         <div className="h-36 sm:h-48 bg-gray-200 mb-4 relative overflow-hidden">
                           <Image 
                             src="https://i.ibb.co/nqQTqynj/Screenshot-2025-05-06-154056.png"
@@ -515,7 +577,7 @@ export default function Home() {
                           <a href="https://toynixz.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-[#ff5722] text-sm underline">Visit Website →</a>
                         </div>
                       </div>
-                      <div className="bg-white p-4 sm:p-6 shadow-md">
+                      <div className="bg-white p-4 sm:p-6 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
                         <div className="h-36 sm:h-48 bg-gray-200 mb-4 relative overflow-hidden">
                           <Image 
                             src="https://i.ibb.co/XrQxStRv/Screenshot-20250506-154619.jpg"
@@ -535,6 +597,62 @@ export default function Home() {
                         <div className="mt-4 flex space-x-4">
                           <a href="https://github.com/NiranjanEpili/FootprintX" target="_blank" rel="noopener noreferrer" className="text-[#ff5722] text-sm underline">GitHub →</a>
                           <a href="https://t.me/Footprintxbot" target="_blank" rel="noopener noreferrer" className="text-[#ff5722] text-sm underline">Try Bot →</a>
+                        </div>
+                      </div>
+                      <div className="bg-white p-4 sm:p-6 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+                        <div className="h-36 sm:h-48 mb-4 relative overflow-hidden bg-gradient-to-br from-[#14532d] to-black flex items-center justify-center">
+                          <span className="text-white text-6xl font-bold">R</span>
+                          <span className="absolute top-3 right-3 bg-white text-black text-[10px] font-bold px-2 py-1">2026 • NEW</span>
+                        </div>
+                        <h3 className="text-lg font-bold mb-2">ROKO Foods — Luxury Shopify Storefront</h3>
+                        <p className="text-sm mb-4">Premium Shopify theme for ROKO Foods, Diva&apos;s street-food brand — deep green, cream & gold, WhatsApp-enquiry menu, no invented prices.</p>
+                        <div className="flex flex-wrap gap-2 text-xs">
+                          <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">Shopify</span>
+                          <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">Prestige</span>
+                          <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">UI/UX</span>
+                        </div>
+                        <div className="mt-4">
+                          <a href="https://www.rokofoods.com" target="_blank" rel="noopener noreferrer" className="text-[#ff5722] text-sm underline">Visit Website →</a>
+                        </div>
+                      </div>
+                      <div className="bg-white p-4 sm:p-6 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+                        <div className="h-36 sm:h-48 mb-4 relative overflow-hidden bg-gradient-to-br from-[#1e3a8a] to-black flex items-center justify-center">
+                          <span className="text-white text-6xl font-bold">JC</span>
+                          <span className="absolute top-3 right-3 bg-white text-black text-[10px] font-bold px-2 py-1">2026 • NEW</span>
+                        </div>
+                        <h3 className="text-lg font-bold mb-2">Jewellery CRM — Mobile-first PWA</h3>
+                        <p className="text-sm mb-4">CRM PWA for jewellery manufacturers & wholesalers — products, stock, invoices, customers and AI visual search, built on real database products.</p>
+                        <div className="flex flex-wrap gap-2 text-xs">
+                          <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">Next.js</span>
+                          <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">FastAPI</span>
+                          <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">PWA</span>
+                          <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">AI Search</span>
+                        </div>
+                      </div>
+                      <div className="bg-white p-4 sm:p-6 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+                        <div className="h-36 sm:h-48 mb-4 relative overflow-hidden bg-gradient-to-br from-[#3f6212] to-black flex items-center justify-center">
+                          <span className="text-white text-5xl font-bold">KNC</span>
+                          <span className="absolute top-3 right-3 bg-white text-black text-[10px] font-bold px-2 py-1">2026 • NEW</span>
+                        </div>
+                        <h3 className="text-lg font-bold mb-2">Kill No Calorie — Café Website</h3>
+                        <p className="text-sm mb-4">Awwwards-style website for a 100% pure-vegetarian café in Naupada, Thane — 3D iced-coffee hero, filterable menu, mood selector and WhatsApp ordering.</p>
+                        <div className="flex flex-wrap gap-2 text-xs">
+                          <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">Next.js</span>
+                          <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">Three.js</span>
+                          <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">GSAP</span>
+                        </div>
+                      </div>
+                      <div className="bg-white p-4 sm:p-6 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+                        <div className="h-36 sm:h-48 mb-4 relative overflow-hidden bg-gradient-to-br from-[#ea580c] to-black flex items-center justify-center">
+                          <span className="text-white text-6xl font-bold">MH</span>
+                          <span className="absolute top-3 right-3 bg-white text-black text-[10px] font-bold px-2 py-1">2026 • NEW</span>
+                        </div>
+                        <h3 className="text-lg font-bold mb-2">Megha Harvest Foods — Fresh Fruit E-Commerce</h3>
+                        <p className="text-sm mb-4">Fresh-fruit e-commerce experience for Megha Harvest Foods — farm-fresh catalogue with a compact, mobile-first UI.</p>
+                        <div className="flex flex-wrap gap-2 text-xs">
+                          <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">E-Commerce</span>
+                          <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">UI/UX</span>
+                          <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">Mobile-first</span>
                         </div>
                       </div>
                     </>
@@ -697,7 +815,7 @@ export default function Home() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div>
                     <h2 className="text-2xl font-bold mb-4">Niranjan Epili_</h2>
-                    <p className="text-sm text-gray-400 mb-6">Creating innovative solutions at the intersection of AI/ML and cybersecurity.</p>
+                    <p className="text-sm text-gray-400 mb-6">Building websites, AI agents & automation that grow startups and brands.</p>
                     <p className="text-xs text-gray-500">© 2026 Niranjan Epili. All rights reserved.</p>
                   </div>
                   <div className="flex flex-col items-start md:items-end">
@@ -706,7 +824,7 @@ export default function Home() {
                       <a href="https://www.linkedin.com/in/niranjanepili" className="text-gray-400 hover:text-white">LinkedIn</a>
                       <a href="https://github.com/NiranjanEpili" className="text-gray-400 hover:text-white">GitHub</a>
                       <a href="https://www.youtube.com/@njkevlogs" className="text-gray-400 hover:text-white">YouTube</a>
-                      <a href="#" className="text-gray-400 hover:text-white">Twitter</a>
+                      <a href="https://x.com/theniranjan_e" className="text-gray-400 hover:text-white">X (Twitter)</a>
                     </div>
                   </div>
                 </div>
