@@ -39,7 +39,7 @@ export default function Home() {
         {/* Vertical strip on right - hidden on small screens */}
         <div className="fixed right-0 top-0 bottom-0 w-4 sm:w-8 bg-black z-10 flex items-center justify-center overflow-hidden">
           <div className={`${styles.scrollingText} text-[#ff5722] font-mono text-[10px] sm:text-xs tracking-wide whitespace-nowrap`}>
-            Niranjan Epili | AI/ML Engineer | Ethical Hacker | Cybersecurity Professional | UI/UX Designer | Startup Founder & CEO
+            Niranjan Epili | Founder & CEO, NexScope Studio | BTech CSE (AI/ML) | AI Agents & Automation | UI/UX Designer
           </div>
         </div>
 
@@ -155,7 +155,7 @@ export default function Home() {
 
           {/* Main content */}
           <main>
-            <h1 className="sr-only">Niranjan Epili - AI/ML Engineer & Cybersecurity</h1>
+            <h1 className="sr-only">Niranjan Epili - Founder & CEO, NexScope Studio</h1>
             
             {/* Hero section - improved for mobile */}
             <section id="hero" aria-label="Introduction of Niranjan Epili">
@@ -170,10 +170,9 @@ export default function Home() {
                   <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
                     Hi, I'm <span className="text-primary">Niranjan Epili</span>
                   </h2>
-                  <h2 className="text-xl sm:text-2xl mb-3 font-bold">AI/ML Engineer | Cybersecurity Expert | Startup Founder_</h2>
+                  <h2 className="text-xl sm:text-2xl mb-3 font-bold">Founder & CEO, NexScope Studio | BTech CSE (AI/ML)_</h2>
                   <p className="mb-4 text-sm sm:text-base leading-normal">
-                    Engineering student and tech entrepreneur with expertise in artificial intelligence, machine learning, and{" "}
-                    <span className="underline">advanced cybersecurity systems</span>. Building innovative solutions at the intersection of technology and business.
+                    BTech CSE (AI/ML) student and Founder & CEO of NexScope Studio — a service-based agency building websites, AI agents and automation, and performance marketing for startups and brands.
                   </p>
                 </motion.div>
                 
@@ -194,16 +193,16 @@ export default function Home() {
                 <div className="p-4 sm:p-8 lg:p-12">
                   <div className="inline-block bg-black text-white px-2 py-1 mb-4 sm:mb-6 text-sm">About Me_</div>
                   <h1 className="text-[#ff5722] text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-none">
-                    Securing_
-                    <br />A Digital_
+                    Building_
+                    <br />A Startup_
                     <br />
                     Future_
                   </h1>
                   <h2 className="text-3xl font-bold mb-4">About Niranjan Epili</h2>
                   <p className="mb-4">
-                    Niranjan Epili is an accomplished AI/ML Engineer and Cybersecurity Expert with a passion for developing innovative solutions.
-                    With extensive experience in machine learning, ethical hacking, and software development, Niranjan Epili has worked on
-                    numerous high-impact projects that combine technical expertise with creative problem-solving.
+                    Niranjan Epili is the Founder & CEO of NexScope Studio, a service-based agency under NCompany, and a BTech CSE (AI/ML) student.
+                    NexScope builds websites, Shopify stores, AI agents and automation, and runs performance marketing — everything under one roof,
+                    so clients don't have to hire ten different people. 10+ member team across India.
                   </p>
                 </div>
 
@@ -230,10 +229,10 @@ export default function Home() {
             {/* We deliver section */}
             <AnimatedSection delay={0.6} className="grid grid-cols-1 lg:grid-cols-2">
               <div className="p-8 lg:p-12">
-                <h2 className="text-xl mb-4">I Deliver Innovation Through Technology_</h2>
+                <h2 className="text-xl mb-4">I Build Products That Grow Businesses_</h2>
                 <p className="text-sm mb-6">
-                  As a student and entrepreneur, I create AI-powered security solutions for today's technology challenges. My technical
-                  expertise in machine learning and ethical hacking helps develop custom security frameworks.
+                  As a student and founder, I build AI-powered websites, automation and ad systems for startups and brands. My work spans
+                  coding, AI agents & LLMs, cybersecurity, networking and UI/UX — always with one goal: save time, cut cost, and drive growth.
                 </p>
               </div>
               {/* Stats */}
@@ -407,14 +406,8 @@ export default function Home() {
                   <div className="border-l-2 border-[#ff5722] pl-6 relative">
                     <div className="absolute -left-2 top-0 w-4 h-4 rounded-full bg-[#ff5722]"></div>
                     <h3 className="text-lg font-bold">Founder & CEO - Startup</h3>
-                    <p className="text-sm text-gray-700 mb-2">NCompany. & Elevate.X| 2024 - Present</p>
-                    <p className="text-sm">Supporting growth across every stage with Elevate.X, offering complete solutions for startups, businesses, and influencers—from setup to success</p>
-                  </div>
-                  <div className="border-l-2 border-[#ff5722] pl-6 relative">
-                    <div className="absolute -left-2 top-0 w-4 h-4 rounded-full bg-[#ff5722]"></div>
-                    <h3 className="text-lg font-bold">Freelance Developer & Security Consultant</h3>
-                    <p className="text-sm text-gray-700 mb-2">Various Clients | 2021 - Present | Freelancer </p>
-                    <p className="text-sm">Providing specialized security consulting, penetration testing, and custom application development for clients across industries.</p>
+                    <p className="text-sm text-gray-700 mb-2">NexScope Studio (a venture of NCompany) | 2024 - Present</p>
+                    <p className="text-sm">A service-based startup offering websites, Shopify stores, AI agents & automation, and performance marketing — complete solutions for startups, businesses and influencers, from setup to success</p>
                   </div>
                   <div className="border-l-2 border-[#ff5722] pl-6 relative">
                     <div className="absolute -left-2 top-0 w-4 h-4 rounded-full bg-[#ff5722]"></div>
@@ -425,7 +418,7 @@ export default function Home() {
                   <div className="border-l-2 border-[#ff5722] pl-6 relative">
                     <div className="absolute -left-2 top-0 w-4 h-4 rounded-full bg-[#ff5722]"></div>
                     <h3 className="text-lg font-bold">Operation Manager</h3>
-                    <p className="text-sm text-gray-700 mb-2">NaukrEase | 2024 - Present | Part-Time</p>
+                    <p className="text-sm text-gray-700 mb-2">NaukrEase | 2024 - Sep 2026 | Part-Time</p>
                     <p className="text-sm">As an Operation Manager, I excel in optimizing processes, enhancing efficiency, and driving organizational success.</p>
                   </div>
                   <div className="border-l-2 border-[#ff5722] pl-6 relative">
@@ -480,21 +473,21 @@ export default function Home() {
                     <div className="h-36 sm:h-48 bg-gray-200 mb-4 relative overflow-hidden">
                       <Image 
                         src="https://i.ibb.co/spmLmbN1/Screenshot-2025-05-06-153344.png"
-                        alt="NCompany Inc - Startup Website"
+                        alt="NexScope Studio - Agency Website"
                         fill
                         className="object-contain"
                         priority
                       />
                     </div>
-                    <h3 className="text-lg font-bold mb-2">NCompany Inc - Startup Website</h3>
-                    <p className="text-sm mb-4">Designed and developed the official website for my own technology startup, featuring modern UI, responsive design, and interactive elements.</p>
+                    <h3 className="text-lg font-bold mb-2">NexScope Studio — Agency Website</h3>
+                    <p className="text-sm mb-4">The official website for NexScope Studio, my service-based startup — websites, AI agents & automation, and performance marketing, featuring modern UI, responsive design, and interactive elements.</p>
                     <div className="flex flex-wrap gap-2 text-xs">
                       <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">JavaScript</span>
                       <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">HTML/CSS</span>
                       <span className="bg-[#ff5722]/10 text-[#ff5722] px-2 py-1">Web Design</span>
                     </div>
                     <div className="mt-4">
-                      <a href="https://www.ncompanyinc.tech/" target="_blank" rel="noopener noreferrer" className="text-[#ff5722] text-sm underline">Visit Website →</a>
+                      <a href="https://nexscope.in" target="_blank" rel="noopener noreferrer" className="text-[#ff5722] text-sm underline">Visit Website →</a>
                     </div>
                   </div>
                   
@@ -591,7 +584,7 @@ export default function Home() {
                             <a href="https://www.linkedin.com/in/niranjanepili" className="w-8 h-8 bg-black flex items-center justify-center rounded-full text-white text-xs">Li</a>
                             <a href="https://github.com/NiranjanEpili" className="w-8 h-8 bg-black flex items-center justify-center rounded-full text-white text-xs">Gh</a>
                             <a href="https://www.youtube.com/@njkevlogs" className="w-8 h-8 bg-black flex items-center justify-center rounded-full text-white text-xs">YT</a>
-                            <a href="#" className="w-8 h-8 bg-black flex items-center justify-center rounded-full text-white text-xs">TW</a>
+                            <a href="https://x.com/theniranjan_e" className="w-8 h-8 bg-black flex items-center justify-center rounded-full text-white text-xs">TW</a>
                           </div>
                         </div>
                       </div>
@@ -705,7 +698,7 @@ export default function Home() {
                   <div>
                     <h2 className="text-2xl font-bold mb-4">Niranjan Epili_</h2>
                     <p className="text-sm text-gray-400 mb-6">Creating innovative solutions at the intersection of AI/ML and cybersecurity.</p>
-                    <p className="text-xs text-gray-500">© 2025 Niranjan Epili. All rights reserved.</p>
+                    <p className="text-xs text-gray-500">© 2026 Niranjan Epili. All rights reserved.</p>
                   </div>
                   <div className="flex flex-col items-start md:items-end">
                     <h3 className="text-lg font-bold mb-3">Connect</h3>
