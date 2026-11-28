@@ -12,20 +12,20 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.niranjanepili.me"),
+  metadataBase: new URL("https://niranjanepili.in"),
   title: {
-    default: "Niranjan Epili | AI/ML Engineer & Cybersecurity Expert",
+    default: "Niranjan Epili | Founder & CEO, NexScope Studio",
     template: "Niranjan Epili | %s"
   },
-  description: "Niranjan Epili is an expert in AI/ML engineering, cybersecurity, and entrepreneurship with Google certifications. Visit Niranjan Epili's professional portfolio showcasing innovative projects and technical skills.",
+  description: "Niranjan Epili — Founder & CEO of NexScope Studio, and BTech CSE (AI/ML) student. Websites, AI agents & automation, and performance marketing for startups and brands.",
   keywords: [
     "Niranjan Epili", "Niranjan", "Epili", 
     "AI Engineer", "ML Engineer", "Machine Learning", 
     "Cybersecurity Expert", "Ethical Hacking", "Google Certified", 
-    "Portfolio", "Software Developer", "Startup Founder", 
+    "Portfolio", "Software Developer", "Startup Founder", "NexScope Studio", "Founder & CEO", 
     "Tech Entrepreneur", "Full Stack Developer", "Security Researcher"
   ],
-  authors: [{ name: "Niranjan Epili", url: "https://www.niranjanepili.me" }],
+  authors: [{ name: "Niranjan Epili", url: "https://niranjanepili.in" }],
   creator: "Niranjan Epili",
   publisher: "Niranjan Epili",
   formatDetection: {
@@ -34,9 +34,9 @@ export const metadata: Metadata = {
     telephone: false,
   },
   alternates: {
-    canonical: "https://www.niranjanepili.me",
+    canonical: "https://niranjanepili.in",
     languages: {
-      'en-US': 'https://www.niranjanepili.me',
+      'en-US': 'https://niranjanepili.in',
     },
   },
   category: 'technology',
@@ -55,25 +55,25 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://www.niranjanepili.me",
+    url: "https://niranjanepili.in",
     siteName: "Niranjan Epili Portfolio",
-    title: "Niranjan Epili | AI/ML Engineer & Cybersecurity Expert",
-    description: "Expert in AI/ML engineering, cybersecurity, ethical hacking with Google certifications. Discover my innovative projects and professional skills.",
+    title: "Niranjan Epili | Founder & CEO, NexScope Studio",
+    description: "Founder & CEO, NexScope Studio. Websites, AI agents & automation, and performance marketing. Discover my work and projects.",
     images: [
       {
-        url: "https://www.niranjanepili.me/og-image.png",
+        url: "https://niranjanepili.in/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Niranjan Epili - AI/ML Engineer & Cybersecurity Expert",
+        alt: "Niranjan Epili - Founder & CEO, NexScope Studio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Niranjan Epili | AI/ML Engineer & Cybersecurity Expert",
-    description: "Expert in AI/ML engineering, cybersecurity, ethical hacking with Google certifications.",
-    creator: "@niranjanepili",
-    images: ["https://www.niranjanepili.me/twitter-image.png"],
+    title: "Niranjan Epili | Founder & CEO, NexScope Studio",
+    description: "Founder & CEO, NexScope Studio — websites, AI agents & automation, and performance marketing.",
+    creator: "@theniranjan_e",
+    images: ["https://niranjanepili.in/twitter-image.png"],
   },
   verification: {
     google: "su0N2g13YZIe1s8FQqquO2FMdrDJaBq0BqWl9h0Aljg",
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
   },
   appLinks: {
     web: {
-      url: "https://www.niranjanepili.me",
+      url: "https://niranjanepili.in",
     },
   },
   icons: {
@@ -123,7 +123,7 @@ export default function RootLayout({
     <html lang="en" className={spaceMono.variable}>
       <head>
         <meta name="google-site-verification" content="su0N2g13YZIe1s8FQqquO2FMdrDJaBq0BqWl9h0Aljg" />
-        <link rel="canonical" href="https://www.niranjanepili.me" />
+        <link rel="canonical" href="https://niranjanepili.in" />
       </head>
       <body>
         <AuthProvider>
