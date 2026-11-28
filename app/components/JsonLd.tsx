@@ -14,24 +14,24 @@ export function PersonJsonLd() {
   const personData = {
     "@context": "https://schema.org",
     "@type": "Person",
-    "@id": "https://www.niranjanepili.me/#person",
+    "@id": "https://niranjanepili.in/#person",
     "name": "Niranjan Epili",
-    "url": "https://www.niranjanepili.me",
+    "url": "https://niranjanepili.in",
     "image": {
       "@type": "ImageObject",
-      "url": "https://www.niranjanepili.me/profile-image.jpg",
+      "url": "https://niranjanepili.in/profile-image.jpg",
       "width": "512",
       "height": "512"
     },
-    "jobTitle": "AI/ML Engineer and Cybersecurity Expert",
-    "description": "AI/ML Engineer, Cybersecurity Expert and Startup Founder with expertise in ethical hacking and software development",
+    "jobTitle": "Founder & CEO, NexScope Studio",
+    "description": "Founder & CEO of NexScope Studio and BTech CSE (AI/ML) student, building websites, AI agents & automation, and performance marketing for startups and brands",
     "email": "niranjanepili@outlook.in",
     "telephone": "+918268310971",
     "sameAs": [
       "https://www.linkedin.com/in/niranjanepili",
       "https://github.com/NiranjanEpili",
       "https://www.youtube.com/@njkevlogs",
-      "https://twitter.com/niranjanepili"
+      "https://x.com/theniranjan_e"
     ],
     "knowsAbout": [
       "Artificial Intelligence", 
@@ -56,13 +56,13 @@ export function PersonJsonLd() {
     }],
     "worksFor": [{
       "@type": "Organization",
-      "name": "NCompany Inc",
-      "url": "https://www.ncompanyinc.tech/",
-      "@id": "https://www.ncompanyinc.tech/#organization"
+      "name": "NexScope Studio",
+      "url": "https://nexscope.in",
+      "@id": "https://nexscope.in/#organization"
     }, {
       "@type": "Organization",
-      "name": "Elevate.X",
-      "url": "https://www.elevatex.com/"
+      "name": "NCompany",
+      "description": "Parent company of NexScope Studio"
     }],
     "hasCredential": [{
       "@type": "EducationalOccupationalCredential",
@@ -103,30 +103,30 @@ export function WebsiteJsonLd() {
   const websiteData = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": "https://www.niranjanepili.me/#website",
+    "@id": "https://niranjanepili.in/#website",
     "name": "Niranjan Epili Portfolio",
-    "url": "https://www.niranjanepili.me",
-    "description": "Professional portfolio of Niranjan Epili - AI/ML Engineer, Cybersecurity Expert and Startup Founder",
+    "url": "https://niranjanepili.in",
+    "description": "Professional portfolio of Niranjan Epili - Founder & CEO, NexScope Studio",
     "inLanguage": "en-US",
     "publisher": {
       "@type": "Person",
-      "@id": "https://www.niranjanepili.me/#person",
+      "@id": "https://niranjanepili.in/#person",
       "name": "Niranjan Epili"
     },
     "author": {
       "@type": "Person",
-      "@id": "https://www.niranjanepili.me/#person"
+      "@id": "https://niranjanepili.in/#person"
     },
     "copyrightHolder": {
       "@type": "Person",
-      "@id": "https://www.niranjanepili.me/#person"
+      "@id": "https://niranjanepili.in/#person"
     },
-    "copyrightYear": "2025",
+    "copyrightYear": "2026",
     "datePublished": "2023-01-01T12:00:00+00:00",
     "dateModified": new Date().toISOString().split('T')[0],
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://www.niranjanepili.me/search?q={search_term_string}",
+      "target": "https://niranjanepili.in/search?q={search_term_string}",
       "query-input": "required name=search_term_string"
     },
     "keywords": [
@@ -134,7 +134,7 @@ export function WebsiteJsonLd() {
       "Cybersecurity Expert", 
       "Ethical Hacking", 
       "Portfolio", 
-      "Startup Founder", 
+      "Startup Founder", "NexScope Studio", "Founder & CEO", "AI Agents", 
       "Google Cybersecurity",
       "Machine Learning",
       "Artificial Intelligence",
@@ -169,11 +169,10 @@ export function ProjectsJsonLd() {
         "name": "Diksha Collection - Jewelry Store",
         "description": "Full-stack jewelry e-commerce website with custom UI/UX design, responsive frontend, and complete backend integration. Built primarily with TypeScript.",
         "programmingLanguage": "TypeScript",
-        "codeRepository": "https://github.com/NiranjanEpili/diksha-collection",
         "url": "https://dikshacollection.vercel.app/",
         "author": {
           "@type": "Person",
-          "@id": "https://www.niranjanepili.me/#person"
+          "@id": "https://niranjanepili.in/#person"
         },
         "dateCreated": "2023-04-15",
         "keywords": ["e-commerce", "jewelry", "typescript", "frontend", "backend", "ui/ux"]
@@ -181,16 +180,16 @@ export function ProjectsJsonLd() {
       {
         "@type": "SoftwareSourceCode",
         "position": 2,
-        "name": "NCompany Inc - Startup Website",
-        "description": "Designed and developed the official website for my own technology startup, featuring modern UI, responsive design, and interactive elements.",
+        "name": "NexScope Studio — Agency Website",
+        "description": "The official website for NexScope Studio, my service-based startup — websites, AI agents & automation, and performance marketing.",
         "programmingLanguage": "JavaScript",
-        "url": "https://www.ncompanyinc.tech/",
+        "url": "https://nexscope.in",
         "author": {
           "@type": "Person",
-          "@id": "https://www.niranjanepili.me/#person"
+          "@id": "https://niranjanepili.in/#person"
         },
-        "dateCreated": "2022-10-02",
-        "keywords": ["startup", "company website", "tech company", "modern UI", "responsive design"]
+        "dateCreated": "2024-08-01",
+        "keywords": ["agency", "startup", "ai agents", "shopify", "performance marketing"]
       },
       {
         "@type": "SoftwareSourceCode",
@@ -202,10 +201,38 @@ export function ProjectsJsonLd() {
         "url": "https://t.me/Footprintxbot",
         "author": {
           "@type": "Person",
-          "@id": "https://www.niranjanepili.me/#person"
+          "@id": "https://niranjanepili.in/#person"
         },
         "dateCreated": "2023-01-20",
         "keywords": ["cybersecurity", "reconnaissance", "information gathering", "telegram bot", "python"]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "position": 4,
+        "name": "WebScan / JewliX — Jewellery Inventory ERP",
+        "description": "Central inventory ERP for jewellery businesses — stock, parties, vouchers, GST reports and accounting.",
+        "programmingLanguage": "TypeScript",
+        "url": "https://dikshainventory.in",
+        "author": {
+          "@type": "Person",
+          "@id": "https://niranjanepili.in/#person"
+        },
+        "dateCreated": "2026-10-01",
+        "keywords": ["erp", "inventory", "jewellery", "nextjs", "firebase"]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "position": 5,
+        "name": "BhargavArts — Shopify Jewellery Store",
+        "description": "Shopify jewellery store for client BhargavArts — temple jhumkas & traditional jewellery with COD + prepaid checkout.",
+        "programmingLanguage": "Liquid",
+        "url": "https://bhargavarts.com",
+        "author": {
+          "@type": "Person",
+          "@id": "https://niranjanepili.in/#person"
+        },
+        "dateCreated": "2026-09-24",
+        "keywords": ["shopify", "e-commerce", "jewellery", "cod"]
       }
     ]
   };
@@ -235,14 +262,14 @@ export function FAQsJsonLd() {
       "name": "What services does Niranjan Epili offer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Niranjan offers AI/ML development, cybersecurity consulting, ethical hacking services, web development, and startup mentorship."
+        "text": "Niranjan offers websites and Shopify stores, AI agents & automation, performance marketing, UI/UX design, and cybersecurity."
       }
     }, {
       "@type": "Question",
       "name": "What are Niranjan's key skills?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Niranjan specializes in AI/ML engineering, cybersecurity, ethical hacking, full-stack development, UI/UX design, and entrepreneurship."
+        "text": "Niranjan specializes in AI agents & LLMs, automation, full-stack development, Shopify, Meta & Google Ads, UI/UX design, and cybersecurity."
       }
     }, {
       "@type": "Question",
@@ -256,14 +283,14 @@ export function FAQsJsonLd() {
       "name": "What projects has Niranjan worked on?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Niranjan has worked on various projects including FootprintX (a cybersecurity reconnaissance tool), Diksha Collection (an e-commerce platform), and NCompany Inc's website (a tech startup). His portfolio showcases his expertise in both technical development and design."
+        "text": "Niranjan has worked on various projects including WebScan (a jewellery inventory ERP), Diksha Collection (an e-commerce platform), BhargavArts (a Shopify jewellery store), and NexScope Studio's website. His portfolio showcases his expertise in both technical development and design."
       }
     }, {
       "@type": "Question",
       "name": "Does Niranjan offer remote work services?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, Niranjan offers remote services in AI/ML development, cybersecurity consulting, and web development. He works with clients globally, providing professional solutions regardless of geographical location."
+        "text": "Yes, Niranjan offers remote services in web development, AI automation, and performance marketing. He works with clients globally, providing professional solutions regardless of geographical location."
       }
     }]
   };
@@ -292,7 +319,7 @@ export function BreadcrumbJsonLd({ items }) {
       "@type": "ListItem",
       "position": index + 1,
       "name": item.name,
-      "item": `https://www.niranjanepili.me${item.path}`
+      "item": `https://niranjanepili.in${item.path}`
     }))
   };
 
@@ -318,19 +345,19 @@ export function WebPageJsonLd({ type = "WebPage", name, description }) {
     "@type": type,
     "name": name,
     "description": description,
-    "url": "https://www.niranjanepili.me",
+    "url": "https://niranjanepili.in",
     "author": {
       "@type": "Person",
-      "@id": "https://www.niranjanepili.me/#person"
+      "@id": "https://niranjanepili.in/#person"
     },
     "publisher": {
       "@type": "Person",
-      "@id": "https://www.niranjanepili.me/#person"
+      "@id": "https://niranjanepili.in/#person"
     },
     "inLanguage": "en-US",
     "isPartOf": {
       "@type": "WebSite",
-      "@id": "https://www.niranjanepili.me/#website"
+      "@id": "https://niranjanepili.in/#website"
     },
     "datePublished": "2023-01-01T12:00:00+00:00",
     "dateModified": new Date().toISOString().split('T')[0]
